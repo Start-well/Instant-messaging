@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Client</class>
+ <widget class="QWidget" name="Client">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>995</width>
+    <height>625</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Client</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* 1. 主背景设置 */
+QWidget#Client {
+    background-color: #2c3e50; /* 深蓝灰色底色 */
+}
+
+/* 2. 聊天记录显示区 (textEdit) */
+QTextEdit#textEdit {
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 10px;
+    font-family: &quot;Microsoft YaHei&quot;;
+    font-size: 14px;
+    color: #333333;
+    line-height: 1.5;
+}
+
+/* 3. 在线人数列表 (listWidget) */
+QListWidget#listWidget {
+    background-color: rgba(255, 255, 255, 0.1); /* 半透明背景 */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: #ecf0f1;
+    padding: 5px;
+    outline: none;
+}
+
+QListWidget#listWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+QListWidget#listWidget::item:selected {
+    background-color: #3498db;
+    border-radius: 4px;
+}
+
+/* 4. 下方消息输入框 (inputEdit) */
+QTextEdit#inputEdit {
+    background-color: #ffffff;
+    border: 2px solid #3498db; /* 突出显示输入区 */
+    border-radius: 8px;
+    padding: 5px;
+    font-size: 14px;
+    color: #2c3e50;
+}
+
+/* 5. 发送按钮 (sendBtn) */
+QPushButton#sendBtn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 20px;
+    font-weight: bold;
+    min-width: 80px;
+}
+
+QPushButton#sendBtn:hover {
+    background-color: #2980b9; /* 悬停变深 */
+}
+
+QPushButton#sendBtn:pressed {
+    background-color: #1c5980; /* 按下效果 */
+}
+
+/* 6. 在线人数标签 (label) */
+QLabel#label {
+    color: #ecf0f1;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+/* 7. 滚动条美化 (针对 textEdit 和 listWidget) */
+QScrollBar:vertical {
+    width: 10px;
+    background: transparent;
+}
+
+QScrollBar::handle:vertical {
+    background: #bdc3c7;
+    border-radius: 5px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #95a5a6;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+QGroupBox {
+    border: none;
+    margin-top: 20px; /* 为标题留出空间 */
+}
+QGroupBox::title {
+    color: #ecf0f1;
+    subcontrol-origin: margin;
+    left: 10px;
+}</string>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="4,1">
+   <item>
+    <widget class="QWidget" name="widget" native="true">
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+       <widget class="QTextEdit" name="textEdit"/>
+      </item>
+      <item>
+       <widget class="QTextEdit" name="inputEdit">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>100</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>100</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout">
+        <item>
+         <widget class="QLabel" name="label">
+          <property name="text">
+           <string>聊天室</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="sendBtn">
+          <property name="text">
+           <string>发送</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox">
+     <property name="title">
+      <string>在线人数</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_2">
+      <item>
+       <widget class="QListWidget" name="listWidget"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
